@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khoa Học Quanh Ta 🔬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══ RESET & VARIABLES ═══════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0D1B2A;
+    --bg:        #F5F0E8;
+    --bg-card:   #FDFAF4;
+    --accent1:   #1B4F72;   /* deep ocean blue */
+    --accent2:   #117A65;   /* forest green */
+    --accent3:   #784212;   /* amber brown */
+    --accent4:   #5B2C6F;   /* violet */
+    --gold:      #D4A017;
+    --warm:      #E8DCC8;
+    --muted:     #7F8C8D;
+    --red-soft:  #C0392B;
+    --border:    rgba(13,27,42,0.12);
+    --shadow:    0 4px 24px rgba(13,27,42,0.10);
+    --shadow-lg: 0 12px 48px rgba(13,27,42,0.16);
+
+    --t1: #117A65; --t1-bg: #E8F8F5;
+    --t2: #1B4F72; --t2-bg: #EBF5FB;
+    --t3: #784212; --t3-bg: #FEF9E7;
+    --t4: #5B2C6F; --t4-bg: #F5EEF8;
+
+    --font-display: 'Spectral', Georgia, serif;
+    --font-body:    'Be Vietnam Pro', sans-serif;
+    --r: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ═══ BACKGROUND TEXTURE ═══════════════════════════════════════════════ */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(27,79,114,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(17,122,101,0.05) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%230D1B2A' fill-opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* ═══ LAYOUT ════════════════════════════════════════════════════════════ */
+  .page-wrap {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ═══ HEADER ════════════════════════════════════════════════════════════ */
+  header {
+    padding: 48px 0 32px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .header-top {
+    display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: var(--ink);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: 3px 3px 0 var(--gold);
+  }
+
+  .header-titles { flex: 1; }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  h1 span { color: var(--accent1); }
+
+  .header-sub {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .subject-pills {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .pill {
+    font-size: 0.75rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 99px;
+    border: 1.5px solid;
+    letter-spacing: 0.03em;
+  }
+  .pill-hoa { color: var(--t2); border-color: var(--t2); background: var(--t2-bg); }
+  .pill-ly  { color: var(--t1); border-color: var(--t1); background: var(--t1-bg); }
+  .pill-sinh{ color: var(--t4); border-color: var(--t4); background: var(--t4-bg); }
+
+
+
+  /* ═══ SUGGESTED QUESTIONS ═══════════════════════════════════════════════ */
+  .section-label {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+
+  .suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .suggestion-btn {
+    text-align: left;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.83rem;
+    color: var(--ink);
+    line-height: 1.45;
+    transition: all 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .suggestion-btn::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    border-radius: 3px 0 0 3px;
+    transition: width 0.2s;
+  }
+
+  .suggestion-btn.s-hoa::before  { background: var(--t2); }
+  .suggestion-btn.s-ly::before   { background: var(--t1); }
+  .suggestion-btn.s-sinh::before { background: var(--t4); }
+
+  .suggestion-btn:hover {
+    border-color: var(--accent1);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .suggestion-btn:hover::before { width: 5px; }
+
+  .sug-tag {
+    display: block;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    margin-bottom: 4px; opacity: 0.7;
+  }
+  .s-hoa .sug-tag  { color: var(--t2); }
+  .s-ly .sug-tag   { color: var(--t1); }
+  .s-sinh .sug-tag { color: var(--t4); }
+
+  /* ═══ INPUT AREA ════════════════════════════════════════════════════════ */
+  .input-area {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 6px 6px 6px 20px;
+    display: flex; align-items: flex-end; gap: 8px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 40px;
+  }
+  .input-area:focus-within {
+    border-color: var(--accent1);
+    box-shadow: 0 0 0 3px rgba(27,79,114,0.10), var(--shadow);
+  }
+
+  #question-input {
+    flex: 1;
+    border: none; outline: none; background: transparent;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink);
+    resize: none;
+    min-height: 44px;
+    max-height: 160px;
+    padding: 10px 0;
+    line-height: 1.5;
+  }
+  #question-input::placeholder { color: var(--muted); }
+
+  .btn-ask {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    background: var(--ink);
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s;
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 2px 2px 0 var(--gold);
+  }
+  .btn-ask:hover:not(:disabled) {
+    background: var(--accent1);
+    transform: translateY(-2px);
+    box-shadow: 2px 4px 0 var(--gold);
+  }
+  .btn-ask:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-ask.loading { animation: pulse-btn 1s ease-in-out infinite; }
+  @keyframes pulse-btn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+  }
+
+  /* ═══ ANSWERS CONTAINER ════════════════════════════════════════════════ */
+  #answers { display: flex; flex-direction: column; gap: 32px; }
+
+  /* ═══ ANSWER CARD ═══════════════════════════════════════════════════════ */
+  .answer-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .answer-question {
+    padding: 18px 24px;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .q-icon {
+    flex-shrink: 0; font-size: 1.1rem; margin-top: 1px;
+    opacity: 0.8;
+  }
+
+  /* ═══ TIER BLOCKS ═══════════════════════════════════════════════════════ */
+  .tier-blocks { padding: 0; }
+
+  .tier {
+    display: flex;
+    border-bottom: 1.5px solid var(--border);
+    animation: tier-in 0.35s ease both;
+  }
+  .tier:last-child { border-bottom: none; }
+
+  @keyframes tier-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .tier:nth-child(1) { animation-delay: 0.05s; }
+  .tier:nth-child(2) { animation-delay: 0.12s; }
+  .tier:nth-child(3) { animation-delay: 0.19s; }
+  .tier:nth-child(4) { animation-delay: 0.26s; }
+
+  .tier-icon-col {
+    width: 56px; flex-shrink: 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 20px;
+    font-size: 1.3rem;
+  }
+
+  .tier-body { flex: 1; padding: 18px 20px 18px 4px; }
+
+  .tier-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tier-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: currentColor; opacity: 0.2;
+  }
+
+  .tier-text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  /* tier colours */
+  .t1 { background: var(--t1-bg); }
+  .t1 .tier-icon-col { color: var(--t1); }
+  .t1 .tier-label { color: var(--t1); }
+
+  .t2 { background: var(--t2-bg); }
+  .t2 .tier-icon-col { color: var(--t2); }
+  .t2 .tier-label { color: var(--t2); }
+
+  .t3 { background: var(--t3-bg); }
+  .t3 .tier-icon-col { color: var(--t3); }
+  .t3 .tier-label { color: var(--t3); }
+
+  .t4 { background: var(--t4-bg); }
+  .t4 .tier-icon-col { color: var(--t4); }
+  .t4 .tier-label { color: var(--t4); }
+
+  /* ═══ SAFETY NOTICE ════════════════════════════════════════════════════ */
+  .safety-notice {
+    padding: 12px 20px;
+    background: #FDFAF4;
+    border-top: 1.5px solid var(--border);
+    font-size: 0.73rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .safety-notice span { opacity: 0.8; }
+
+  /* ═══ LOADING STATE ════════════════════════════════════════════════════ */
+  .loading-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: slide-up 0.3s ease;
+  }
+
+  .loading-header {
+    padding: 18px 24px;
+    background: var(--ink);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .loading-body {
+    padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  .skeleton {
+    height: 14px; border-radius: 99px;
+    background: linear-gradient(90deg, var(--warm) 25%, var(--bg) 50%, var(--warm) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+  .skeleton.w-80  { width: 80%; }
+  .skeleton.w-60  { width: 60%; }
+  .skeleton.w-90  { width: 90%; }
+  .skeleton.w-70  { width: 70%; }
+
+  .skeleton-group { display: flex; flex-direction: column; gap: 8px; }
+  .skeleton-group-label {
+    height: 10px; width: 30%; border-radius: 99px;
+    background: var(--warm); opacity: 0.6; margin-bottom: 4px;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ═══ ERROR CARD ════════════════════════════════════════════════════════ */
+  .error-card {
+    background: #FEF2F2;
+    border: 1.5px solid #FECACA;
+    border-radius: var(--r);
+    padding: 20px 24px;
+    display: flex; gap: 12px; align-items: flex-start;
+    animation: slide-up 0.3s ease;
+  }
+  .error-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .error-msg { font-size: 0.88rem; color: var(--red-soft); line-height: 1.55; }
+  .error-msg strong { display: block; margin-bottom: 4px; }
+
+  /* ═══ OUT-OF-SCOPE CARD ═════════════════════════════════════════════════ */
+  .scope-card {
+    background: var(--t3-bg);
+    border: 1.5px solid #F0B27A;
+    border-radius: var(--r);
+    padding: 20px 24px;
+    display: flex; gap: 12px; align-items: flex-start;
+    animation: slide-up 0.3s ease;
+  }
+  .scope-card p { font-size: 0.9rem; color: var(--accent3); line-height: 1.6; }
+
+  /* ═══ EMPTY STATE ═══════════════════════════════════════════════════════ */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 3.5rem; margin-bottom: 12px; opacity: 0.5; }
+  .empty-text { font-family: var(--font-display); font-size: 1.1rem; font-style: italic; }
+
+  /* ═══ FOOTER ════════════════════════════════════════════════════════════ */
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--border);
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ═══ RESPONSIVE ════════════════════════════════════════════════════════ */
+  @media (max-width: 600px) {
+    .page-wrap { padding: 0 14px 60px; }
+    header { padding: 28px 0 20px; }
+    .suggestions-grid { grid-template-columns: 1fr; }
+    .input-area { padding: 4px 4px 4px 14px; }
+    .tier-icon-col { width: 44px; }
+    h1 { font-size: 1.5rem; }
+  }
+
+  /* ═══ SCROLL BUTTON ══════════════════════════════════════════════════════ */
+  .clear-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: none;
+  }
+  .clear-btn.show { display: inline-flex; align-items: center; gap: 6px; }
+  .clear-btn:hover { border-color: var(--red-soft); color: var(--red-soft); }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  /* ═══ ROTATING SUGGESTIONS ══════════════════════════════════════════════ */
+  .sug-page { display: none; }
+  .sug-page.active { display: contents; }
+
+  .sug-nav {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sug-nav-btn {
+    width: 28px; height: 28px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+  .sug-nav-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+  .sug-dots { display: flex; gap: 4px; }
+  .sug-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border);
+    transition: background 0.2s;
+  }
+  .sug-dot.active { background: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════════════════════ -->
+  <header>
+    <div class="header-top">
+      <div class="logo-icon">🔬</div>
+      <div class="header-titles">
+        <h1>Khoa Học <span>Quanh Ta</span></h1>
+        <div class="header-sub">AI Giải Thích Hiện Tượng Khoa Học Đời Sống · THPT</div>
+      </div>
+    </div>
+    <div class="subject-pills">
+      <span class="pill pill-hoa">🧪 Hóa học</span>
+      <span class="pill pill-ly">⚡ Vật lý</span>
+      <span class="pill pill-sinh">🌱 Sinh học</span>
+    </div>
+  </header>
+
+
+
+  <!-- ═══ SUGGESTIONS ════════════════════════════════════════════════════ -->
+  <div class="section-label">💡 Câu hỏi gợi ý — bấm để thử ngay</div>
+
+  <div class="sug-nav">
+    <button class="sug-nav-btn" onclick="prevSugPage()">‹</button>
+    <div class="sug-dots" id="sug-dots"></div>
+    <button class="sug-nav-btn" onclick="nextSugPage()">›</button>
+    <span style="font-size:0.72rem;color:var(--muted);margin-left:4px;">lật trang để xem thêm</span>
+  </div>
+
+  <div class="suggestions-grid" id="suggestions-grid"></div>
+
+  <!-- ═══ TOOLBAR ══════════════════════════════════════════════════════════ -->
+  <div class="toolbar">
+    <div class="section-label" style="margin-bottom:0">📩 Đặt câu hỏi của bạn</div>
+    <button class="clear-btn" id="clear-btn" onclick="clearAnswers()">🗑 Xóa lịch sử</button>
+  </div>
+
+  <!-- ═══ INPUT ════════════════════════════════════════════════════════════ -->
+  <div class="input-area">
+    <textarea
+      id="question-input"
+      placeholder="Ví dụ: Tại sao trứng cứng lại khi luộc? Tại sao bầu trời màu xanh?..."
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="btn-ask" id="ask-btn" onclick="askQuestion()" title="Gửi câu hỏi (Enter)">
+      ➤
+    </button>
+  </div>
+
+  <!-- ═══ ANSWERS ══════════════════════════════════════════════════════════ -->
+  <div id="answers">
+    <div class="empty-state">
+      <div class="empty-icon">🧪</div>
+      <div class="empty-text">Chọn câu hỏi gợi ý hoặc tự nhập câu hỏi bất kỳ...</div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+  <footer>
+    <strong>Khoa Học Quanh Ta</strong> · Dự án giáo dục AI · Sở GD&ĐT Tuyên Quang 2026<br>
+    Powered by Claude (Anthropic) · Phạm vi: Khoa học Tự nhiên THPT (Hóa – Lý – Sinh)<br>
+    <em>AI có thể mắc lỗi — luôn kiểm tra với giáo viên trước khi dùng trong bài thi</em>
+  </footer>
+
+</div>
+
+<script>
+// ═══ DATA: 50+ câu hỏi mẫu (5 trang × 6 câu) ══════════════════════════════
+const SUGGESTIONS = [
+  // Trang 1 — Bếp & Ăn uống
+  [
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao trứng cứng lại khi luộc?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao dưa cải muối có vị chua?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao lò vi sóng làm nóng thức ăn?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao xúc xích đỏ khi nấu chín lại chuyển sang nâu?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao baking soda làm bánh nở phồng?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao táo để cạnh chuối xanh làm chuối chín nhanh hơn?' },
+  ],
+  // Trang 2 — Thiên nhiên & Thời tiết
+  [
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao bầu trời màu xanh ban ngày, màu đỏ cam lúc hoàng hôn?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao cầu vồng xuất hiện sau cơn mưa?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao lá cây đổi sang màu vàng đỏ vào mùa thu?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao sét thường đánh vào vật nhọn và cây cao?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao hoa nở vào ban ngày và khép lại ban đêm?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao đường ray tàu hỏa phải có khe hở giữa các thanh?' },
+  ],
+  // Trang 3 — Cơ thể & Sức khỏe
+  [
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao da bị tím bầm sau khi bị va đập?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao ngáp lại lây?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao cơ bắp đau nhức sau khi tập thể dục mạnh?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao muỗi chỉ đốt một số người?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao tóc và móng tay vẫn mọc sau khi cắt?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao vết thương tím bầm dần chuyển sang màu vàng?' },
+  ],
+  // Trang 4 — Kim loại & Vật liệu
+  [
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao sắt và gang bị gỉ sét nhưng vàng thì không?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao nước đun sôi để nguội có cặn trắng?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao muỗng kim loại nóng hơn muỗng nhựa khi cho vào nước sôi?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao không nên trộn nước tẩy với giấm ăn?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao chanh tẩy được vết gỉ sét?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao lốp xe bơm căng dễ nổ vào mùa hè?' },
+  ],
+  // Trang 5 — Ánh sáng & Âm thanh
+  [
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao nghe tiếng vang trong hang đá nhưng không nghe trong rừng cây?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao kính lúp có thể đốt cháy giấy?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao rượu làm sạch vết thương?' },
+    { tag: 'Sinh học',cls: 's-sinh',q: 'Tại sao da người bị cháy nắng?' },
+    { tag: 'Vật lý',  cls: 's-ly',  q: 'Tại sao chạm vào đá lạnh thấy lạnh hơn chạm vào xốp dù cùng nhiệt độ?' },
+    { tag: 'Hóa học', cls: 's-hoa', q: 'Tại sao nước muối có thể sát khuẩn vết thương?' },
+  ],
+];
+
+// ═══ SYSTEM PROMPT — 3 lớp ════════════════════════════════════════════════
+const SYSTEM_PROMPT = `Bạn là trợ lý AI chuyên môn Khoa học Tự nhiên THPT Việt Nam (chương trình GDPT 2018), giúp học sinh, giáo viên và phụ huynh hiểu hiện tượng khoa học trong đời sống hàng ngày.
+
+## LỚP 1 — Vai trò và phạm vi
+Bạn CHỈ giải thích các hiện tượng liên quan đến Hóa học, Vật lý hoặc Sinh học cấp THPT (lớp 10–12). Nếu câu hỏi ngoài phạm vi này (y tế lâm sàng, tin tức, chính trị, hướng dẫn nguy hiểm...), hãy từ chối lịch sự và trả về:
+{"out_of_scope": true, "message": "Câu hỏi này nằm ngoài phạm vi khoa học tự nhiên THPT. [Gợi ý câu hỏi phù hợp]"}
+
+## LỚP 2 — Cấu trúc phản hồi bắt buộc
+Khi câu hỏi thuộc phạm vi, LUÔN trả lời theo JSON sau (không thêm bất kỳ text nào ngoài JSON):
+{
+  "out_of_scope": false,
+  "mon_hoc": "Hóa học" | "Vật lý" | "Sinh học" | "Liên môn",
+  "hien_tuong": "Mô tả ngắn gọn những gì quan sát được bằng giác quan — ngôn ngữ bình dân, dễ hình dung, không dùng thuật ngữ chuyên môn",
+  "giai_thich": "Bản chất khoa học chính xác: phản ứng hóa học, quy luật vật lý hoặc cơ chế sinh học. Dùng ngôn ngữ phù hợp trình độ lớp 10–12 Việt Nam, có thể nhắc công thức/định luật cụ thể",
+  "bai_hoc": "Tên ĐÚNG mạch nội dung và chủ đề trong SGK THPT 2018 theo danh mục chuẩn bên dưới",
+  "thu_vi": "Một ứng dụng thực tế bất ngờ, kỷ lục khoa học, hoặc sự thật thú vị liên quan — tạo wow moment kích thích tò mò"
+}
+
+## LỚP 3 — Danh mục mạch nội dung SGK THPT 2018 (BẮT BUỘC dùng đúng tên)
+
+### VẬT LÝ
+**Lớp 10:**
+- Mở đầu | Động học | Động lực học | Công, năng lượng, công suất | Động lượng | Chuyển động tròn | Biến dạng của vật rắn | Trái Đất và bầu trời
+- Chuyên đề 10.1: Vật lí trong một số ngành nghề | Chuyên đề 10.2: Trái Đất và bầu trời | Chuyên đề 10.3: Vật lí với giáo dục về bảo vệ môi trường
+
+**Lớp 11:**
+- Dao động | Sóng | Truyền thông tin bằng sóng vô tuyến | Trường điện (Điện trường) | Dòng điện, mạch điện | Trường hấp dẫn
+- Chuyên đề 11.1: Trường hấp dẫn | Chuyên đề 11.2: Truyền thông tin bằng sóng vô tuyến | Chuyên đề 11.3: Mở đầu về điện từ học
+
+**Lớp 12:**
+- Vật lí nhiệt | Khí lí tưởng | Trường từ (Từ trường) | Dòng điện xoay chiều | Vật lí hạt nhân và phóng xạ
+- Chuyên đề 12.1: Dòng điện xoay chiều | Chuyên đề 12.2: Một số ứng dụng vật lí trong chẩn đoán y học | Chuyên đề 12.3: Vật lí lượng tử
+
+### HÓA HỌC
+**Lớp 10 — Kiến thức cơ sở hóa học chung:**
+- Cấu tạo nguyên tử | Bảng tuần hoàn các nguyên tố hóa học | Liên kết hóa học | Năng lượng hóa học | Tốc độ phản ứng hóa học | Phản ứng oxi hóa – khử
+- Hóa học vô cơ: Nguyên tố nhóm VIIA
+- Chuyên đề 10.1: Cơ sở hóa học | Chuyên đề 10.2: Hóa học trong việc phòng chống cháy nổ | Chuyên đề 10.3: Thực hành: Hóa học và công nghệ thông tin
+
+**Lớp 11 — Kiến thức cơ sở hóa học chung:**
+- Cân bằng hóa học
+- Hóa học vô cơ: Nitrogen và Sulfur
+- Hóa học hữu cơ: Đại cương về Hóa học hữu cơ | Hydrocarbon | Dẫn xuất halogen – Alcohol – Phenol | Hợp chất carbonyl (Aldehyde – Ketone) – Carboxylic acid
+- Chuyên đề 11.1: Phân bón | Chuyên đề 11.2: Trải nghiệm, thực hành hóa học hữu cơ | Chuyên đề 11.3: Dầu mỏ và chế biến dầu mỏ
+
+**Lớp 12 — Kiến thức cơ sở hóa học chung:**
+- Pin điện và điện phân
+- Hóa học vô cơ: Đại cương về kim loại | Nguyên tố nhóm IA và nhóm IIA | Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất
+- Hóa học hữu cơ: Ester – Lipid | Carbohydrate | Hợp chất chứa nitrogen | Polymer
+- Chuyên đề 12.1: Cơ chế phản ứng trong hóa học hữu cơ | Chuyên đề 12.2: Trải nghiệm, thực hành hóa học vô cơ | Chuyên đề 12.3: Một số vấn đề cơ bản về phức chất
+
+### SINH HỌC
+**Lớp 10:**
+- Giới thiệu khái quát chương trình môn Sinh học | Sinh học và sự phát triển bền vững | Các phương pháp nghiên cứu và học tập môn Sinh học | Giới thiệu chung về các cấp độ tổ chức của thế giới sống
+- Sinh học tế bào: Khái quát về tế bào | Thành phần hóa học của tế bào | Cấu trúc tế bào | Trao đổi chất và chuyển hóa năng lượng ở tế bào | Thông tin ở tế bào | Chu kì tế bào và phân bào | Công nghệ tế bào và một số thành tựu | Công nghệ enzyme và ứng dụng
+- Sinh học vi sinh vật và virus: Khái niệm và các nhóm vi sinh vật | Các phương pháp nghiên cứu vi sinh vật | Quá trình tổng hợp và phân giải ở vi sinh vật | Quá trình sinh trưởng và sinh sản ở vi sinh vật | Một số ứng dụng vi sinh vật trong thực tiễn | Virus và các ứng dụng
+- Chuyên đề 10.1: Công nghệ tế bào và một số thành tựu | Chuyên đề 10.2: Công nghệ enzyme và ứng dụng | Chuyên đề 10.3: Công nghệ vi sinh vật trong xử lí ô nhiễm môi trường
+
+**Lớp 11:**
+- Sinh học tế bào: Hô hấp tế bào | Tế bào thần kinh
+- Sinh học cơ thể: Trao đổi chất và chuyển hóa năng lượng ở sinh vật | Cảm ứng ở sinh vật | Sinh trưởng và phát triển ở sinh vật | Sinh sản ở sinh vật | Dinh dưỡng khoáng – tăng năng suất cây trồng và nông nghiệp sạch | Một số bệnh dịch ở người và cách phòng trừ | Vệ sinh an toàn thực phẩm
+- Chuyên đề 11.1: Dinh dưỡng khoáng – tăng năng suất cây trồng và nông nghiệp sạch | Chuyên đề 11.2: Một số bệnh dịch ở người và cách phòng ngừa, điều trị | Chuyên đề 11.3: Vệ sinh an toàn thực phẩm
+
+**Lớp 12:**
+- Sinh học tế bào: Cơ sở nhiễm sắc thể của sự di truyền | Nhiễm sắc thể: hình thái, cấu trúc siêu hiển vi
+- Di truyền học: Di truyền phân tử | Di truyền nhiễm sắc thể | Di truyền gene ngoài nhân | Mối quan hệ kiểu gene – môi trường – kiểu hình | Thành tựu chọn, tạo giống bằng các phương pháp lai hữu tính | Di truyền quần thể | Di truyền học người
+- Tiến hóa: Các bằng chứng tiến hóa | Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài | Thuyết tiến hóa tổng hợp hiện đại | Tiến hóa lớn và phát sinh chủng loại
+- Sinh thái học và môi trường: Môi trường và các nhân tố sinh thái | Sinh thái học quần thể | Sinh thái học quần xã | Hệ sinh thái | Sinh quyển | Sinh thái học phục hồi, bảo tồn và phát triển bền vững | Kiểm soát sinh học | Sinh thái nhân văn
+- Chuyên đề 12.1: Sinh học phân tử | Chuyên đề 12.2: Kiểm soát sinh học | Chuyên đề 12.3: Sinh thái nhân văn
+
+## Quy tắc điền trường "bai_hoc":
+- Dùng ĐÚNG tên mạch nội dung/chủ đề trong danh mục trên, không tự đặt tên khác
+- Ghi rõ: Môn + Lớp + Mạch nội dung + Chủ đề cụ thể
+- Ví dụ đúng: "Sinh học 10 — Sinh học tế bào: Thành phần hóa học của tế bào"
+- Ví dụ đúng: "Hóa học 11 — Hóa học hữu cơ: Dẫn xuất halogen – Alcohol – Phenol"
+- Ví dụ đúng: "Vật lý 12 — Vật lí hạt nhân và phóng xạ"
+- Nếu liên quan nhiều bài: liệt kê tối đa 2, ngăn cách bằng " | "
+- TUYỆT ĐỐI không bịa tên bài ngoài danh mục trên
+
+## Tiêu chuẩn chất lượng khác:
+- Luôn dùng tiếng Việt chuẩn, tự nhiên
+- hien_tuong: 1–2 câu, mô tả giác quan (thấy/nghe/ngửi/cảm nhận)
+- giai_thich: 3–5 câu, chính xác khoa học, có thể nêu tên phản ứng/định luật
+- thu_vi: 1–2 câu, thật sự thú vị và đúng sự thật`;
+
+// ═══ STATE ════════════════════════════════════════════════════════════════
+const API_KEY = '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';
+let sugPage = 0;
+let isLoading = false;
+
+// ═══ INIT ════════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderSuggestions();
+});
+function renderSuggestions() {
+  const grid = document.getElementById('suggestions-grid');
+  const dotsEl = document.getElementById('sug-dots');
+  grid.innerHTML = '';
+  dotsEl.innerHTML = '';
+
+  SUGGESTIONS[sugPage].forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = `suggestion-btn ${s.cls}`;
+    btn.innerHTML = `<span class="sug-tag">${s.tag}</span>${s.q}`;
+    btn.onclick = () => {
+      document.getElementById('question-input').value = s.q;
+      autoResize(document.getElementById('question-input'));
+      askQuestion();
+    };
+    grid.appendChild(btn);
+  });
+
+  SUGGESTIONS.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'sug-dot' + (i === sugPage ? ' active' : '');
+    dotsEl.appendChild(dot);
+  });
+}
+
+function nextSugPage() {
+  sugPage = (sugPage + 1) % SUGGESTIONS.length;
+  renderSuggestions();
+}
+function prevSugPage() {
+  sugPage = (sugPage - 1 + SUGGESTIONS.length) % SUGGESTIONS.length;
+  renderSuggestions();
+}
+
+// ═══ INPUT ════════════════════════════════════════════════════════════════
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    askQuestion();
+  }
+}
+
+// ═══ ASK QUESTION ════════════════════════════════════════════════════════
+async function askQuestion() {
+  if (isLoading) return;
+
+  const input = document.getElementById('question-input');
+  const q = input.value.trim();
+  if (!q) return;
+
+  isLoading = true;
+  input.value = '';
+  autoResize(input);
+  document.getElementById('ask-btn').disabled = true;
+  document.getElementById('ask-btn').classList.add('loading');
+  document.getElementById('ask-btn').textContent = '⟳';
+
+  // Remove empty state
+  const answersEl = document.getElementById('answers');
+  const emptyEl = answersEl.querySelector('.empty-state');
+  if (emptyEl) emptyEl.remove();
+
+  // Show loading card
+  const loadingCard = createLoadingCard(q);
+  answersEl.prepend(loadingCard);
+
+  // Show clear button
+  document.getElementById('clear-btn').classList.add('show');
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': API_KEY,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: q }]
+      })
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.error?.message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const raw = data.content?.[0]?.text || '';
+
+    // Parse JSON — strip any markdown fences
+    const cleaned = raw.replace(/```json|```/g, '').trim();
+    let parsed;
+    try { parsed = JSON.parse(cleaned); }
+    catch { throw new Error('AI trả về định dạng không đúng. Thử lại nhé.'); }
+
+    loadingCard.remove();
+
+    if (parsed.out_of_scope) {
+      answersEl.prepend(createScopeCard(q, parsed.message));
+    } else {
+      answersEl.prepend(createAnswerCard(q, parsed));
+    }
+
+  } catch (err) {
+    loadingCard.remove();
+    answersEl.prepend(createErrorCard(q, err.message));
+  } finally {
+    isLoading = false;
+    document.getElementById('ask-btn').disabled = false;
+    document.getElementById('ask-btn').classList.remove('loading');
+    document.getElementById('ask-btn').textContent = '➤';
+    input.focus();
+  }
+}
+
+// ═══ CARD BUILDERS ════════════════════════════════════════════════════════
+function createLoadingCard(q) {
+  const d = document.createElement('div');
+  d.className = 'loading-card';
+  d.innerHTML = `
+    <div class="loading-header">⏳ Đang phân tích: "${escHtml(q)}"</div>
+    <div class="loading-body">
+      <div class="skeleton-group">
+        <div class="skeleton-group-label"></div>
+        <div class="skeleton w-80"></div>
+        <div class="skeleton w-60"></div>
+      </div>
+      <div class="skeleton-group">
+        <div class="skeleton-group-label"></div>
+        <div class="skeleton w-90"></div>
+        <div class="skeleton w-70"></div>
+        <div class="skeleton w-80"></div>
+      </div>
+      <div class="skeleton-group">
+        <div class="skeleton-group-label"></div>
+        <div class="skeleton w-60"></div>
+      </div>
+    </div>`;
+  return d;
+}
+
+function createAnswerCard(q, p) {
+  const monLabel = p.mon_hoc ? `<span class="pill ${monPill(p.mon_hoc)}" style="font-size:0.7rem;padding:3px 10px;">${p.mon_hoc}</span>` : '';
+  const d = document.createElement('div');
+  d.className = 'answer-card';
+  d.innerHTML = `
+    <div class="answer-question">
+      <span class="q-icon">❓</span>
+      <span>${escHtml(q)}&ensp;${monLabel}</span>
+    </div>
+    <div class="tier-blocks">
+      <div class="tier t1">
+        <div class="tier-icon-col">🔍</div>
+        <div class="tier-body">
+          <div class="tier-label">Tầng 1 — Hiện tượng quan sát</div>
+          <div class="tier-text">${escHtml(p.hien_tuong || '')}</div>
+        </div>
+      </div>
+      <div class="tier t2">
+        <div class="tier-icon-col">⚗</div>
+        <div class="tier-body">
+          <div class="tier-label">Tầng 2 — Giải thích khoa học</div>
+          <div class="tier-text">${escHtml(p.giai_thich || '')}</div>
+        </div>
+      </div>
+      <div class="tier t3">
+        <div class="tier-icon-col">📚</div>
+        <div class="tier-body">
+          <div class="tier-label">Tầng 3 — Liên kết bài học SGK</div>
+          <div class="tier-text">${escHtml(p.bai_hoc || '')}</div>
+        </div>
+      </div>
+      <div class="tier t4">
+        <div class="tier-icon-col">💡</div>
+        <div class="tier-body">
+          <div class="tier-label">Tầng 4 — Sự thật thú vị</div>
+          <div class="tier-text">${escHtml(p.thu_vi || '')}</div>
+        </div>
+      </div>
+    </div>
+    <div class="safety-notice">
+      ⚠️ <span>AI có thể mắc lỗi — luôn kiểm tra với giáo viên trước khi dùng trong bài thi hoặc kiểm tra.</span>
+    </div>`;
+  return d;
+}
+
+function createScopeCard(q, msg) {
+  const d = document.createElement('div');
+  d.className = 'scope-card';
+  d.innerHTML = `<div class="scope-icon" style="font-size:1.4rem;flex-shrink:0">🧭</div>
+    <div>
+      <p><strong>Câu hỏi:</strong> "${escHtml(q)}"</p>
+      <p style="margin-top:6px">${escHtml(msg)}</p>
+    </div>`;
+  return d;
+}
+
+function createErrorCard(q, msg) {
+  const d = document.createElement('div');
+  d.className = 'error-card';
+  d.innerHTML = `<div class="error-icon">⚠️</div>
+    <div class="error-msg">
+      <strong>Không thể kết nối AI</strong>
+      ${escHtml(msg)}<br>
+      <span style="font-size:0.8rem;opacity:0.75;margin-top:4px;display:block">Kiểm tra kết nối mạng rồi thử lại.</span>
+    </div>`;
+  return d;
+}
+
+// ═══ HELPERS ══════════════════════════════════════════════════════════════
+function clearAnswers() {
+  const answersEl = document.getElementById('answers');
+  answersEl.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">🧪</div>
+      <div class="empty-text">Chọn câu hỏi gợi ý hoặc tự nhập câu hỏi bất kỳ...</div>
+    </div>`;
+  document.getElementById('clear-btn').classList.remove('show');
+}
+
+function monPill(mon) {
+  if (mon?.includes('Hóa')) return 'pill-hoa';
+  if (mon?.includes('Vật')) return 'pill-ly';
+  if (mon?.includes('Sinh')) return 'pill-sinh';
+  return 'pill-hoa';
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
